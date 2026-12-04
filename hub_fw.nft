@@ -1,0 +1,11 @@
+# Replace just this lab table atomically, including on reload.
+table inet lab {}
+delete table inet lab
+table inet lab {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related counter accept
+        iifname "wg0" oifname "wg0" ip saddr 10.10.0.2 ip daddr 10.10.0.3 tcp dport 8080 counter accept
+        counter log prefix "HUB-FWD-DROP: " drop
+    }
+}

@@ -1,0 +1,11 @@
+# Generated WireGuard keys
+/keys/
+*.key
+*.psk
+
+# Generated WireGuard configs can contain inline private keys
+wg*.conf
+
+# Local packet captures
+*.pcap
+*.pcapng
